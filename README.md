@@ -1,6 +1,6 @@
 # XOS for iPhone and iPad
 
-XOS iOS is a free, touch-first companion to the XOS desktop. The native SwiftUI app brings an XOS-inspired workspace, app dock, searchable launcher, draggable app panels, Notes, imported files, and personalization to iPhone and iPad.
+XOS iOS 0.1.1 is a free, touch-first companion to the XOS desktop. The native SwiftUI app brings an XOS-inspired workspace, app dock, searchable launcher, draggable app panels, Notes, imported files, and personalization to iPhone and iPad.
 
 [![Install for Apple Device](install-button-apple.png)](https://github.com/XodeonLabsBE/XOS-IOS/releases/tag/XOS-Release)
 

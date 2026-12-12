@@ -36,6 +36,9 @@ jobs:
           set -euo pipefail
           APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/XOS.app"
           test -d "$APP_PATH"
+          EXECUTABLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist")
+          test -n "$EXECUTABLE"
+          test -f "$APP_PATH/$EXECUTABLE"
           PACKAGE_DIR="$RUNNER_TEMP/xos-ipa"
           mkdir -p "$PACKAGE_DIR/Payload"
           ditto "$APP_PATH" "$PACKAGE_DIR/Payload/XOS.app"
