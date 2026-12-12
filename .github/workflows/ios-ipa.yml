@@ -1,0 +1,51 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-ipa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-unsigned-ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build unsigned iOS app
+        run: >-
+          xcodebuild
+          -project ios/XOS.xcodeproj
+          -scheme XOS
+          -configuration Release
+          -sdk iphoneos
+          -derivedDataPath build/DerivedData
+          CODE_SIGNING_ALLOWED=NO
+          build
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/XOS.app"
+          test -d "$APP_PATH"
+          PACKAGE_DIR="$RUNNER_TEMP/xos-ipa"
+          mkdir -p "$PACKAGE_DIR/Payload"
+          ditto "$APP_PATH" "$PACKAGE_DIR/Payload/XOS.app"
+          (cd "$PACKAGE_DIR" && ditto -c -k --sequesterRsrc --keepParent Payload "$GITHUB_WORKSPACE/XOS-iOS-unsigned.ipa")
+          unzip -l "$GITHUB_WORKSPACE/XOS-iOS-unsigned.ipa" | grep 'Payload/XOS.app/Info.plist'
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: XOS-iOS-unsigned-ipa
+          path: XOS-iOS-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
