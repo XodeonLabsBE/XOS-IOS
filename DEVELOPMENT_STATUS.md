@@ -13,7 +13,7 @@ XOS iOS is an early development project for iPhone and iPad. The SwiftUI app sou
 
 ## Before a stable release
 
-- Complete and review the first macOS runner build.
-- Verify the unsigned IPA structure and Sideloadly signing flow.
+- The first macOS runner build succeeded and produced an unsigned IPA with `Payload/XOS.app`.
+- Test Sideloadly signing and installation on a real device.
 - Exercise the app on a real iPhone and iPad across supported iOS versions.
 - Review accessibility, layout, and file import/export behavior.
